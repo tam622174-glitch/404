@@ -1,0 +1,6 @@
+{
+  "name": "The Crazy Lab",
+  "description": "موقع فوضوي ومجنون يحتوي على العرّاف الذكي، زر الذعر، محاكي الجاذبية، ومولد الأفكار الغريبة مع أصوات تفاعلية مرحة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
