@@ -6,7 +6,8 @@ import CrazyBlob from "./components/CrazyBlob";
 import GravitySandbox from "./components/GravitySandbox";
 import ChaoticOracle from "./components/ChaoticOracle";
 import BizarreIdeaGenerator from "./components/BizarreIdeaGenerator";
-import { Volume2, VolumeX, ShieldAlert, Sparkles, HelpCircle } from "lucide-react";
+import CosmicMailer from "./components/CosmicMailer";
+import { Volume2, VolumeX, ShieldAlert, Sparkles, HelpCircle, Skull, Flame } from "lucide-react";
 
 export default function App() {
   const [soundEnabled, setSoundEnabled] = useState(false);
@@ -151,76 +152,87 @@ export default function App() {
         </header>
 
         {/* Global Warnings Warnings Panel (Silly warnings for structural fun) */}
-        <section className="bg-gradient-to-r from-yellow-500/10 via-amber-500/5 to-transparent border-l-4 border-yellow-500 rounded-r-xl p-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="text-xl">⚠️</span>
-            <div className="text-right sm:text-left">
-              <p className="text-xs font-black text-yellow-400 font-sans">
-                تحذير: لا تحك شاشتك بشدة، الكائنات الفضائية الكعكولية شديدة الحساسية!
-              </p>
-              <p className="text-[10px] text-slate-400 font-mono">
-                Laboratory warning: Exceeding madness level 7 might invoke minor quantum distortions in your browser window.
-              </p>
-            </div>
+        <section className="bg-gradient-to-r from-yellow-500/5 via-amber-500/5 to-transparent border-r-2 border-yellow-500/50 rounded-xl px-3 py-2 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-right w-full" dir="rtl">
+            <span className="text-base animate-pulse">⚠️</span>
+            <p className="text-[11px] sm:text-xs text-yellow-400 font-sans">
+              تنبيه: تخطي درجة الجنون لـ 7 قد يولّد ذبذبات فوضوية مؤقتة بالمتصفح!
+            </p>
           </div>
-          <span className="text-xs bg-slate-800/80 text-yellow-500 border border-yellow-500/20 px-2 py-0.5 rounded font-mono hidden sm:inline">
+          <span className="text-[10px] bg-slate-800/85 text-yellow-500 border border-yellow-500/25 px-1.5 py-0.5 rounded font-mono hidden sm:inline">
             COSMIC STABILITY: QUIRKY
           </span>
         </section>
 
-        {/* Dynamic Sound Alert / Quick Tutorial for maximum ease of use */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          {/* Sound Alert Card */}
-          <div className="md:col-span-4 bg-slate-900/60 border border-pink-500/20 rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-pink-500/10 to-transparent rounded-full blur-xl" />
-            <div className="space-y-1.5 z-10">
-              <div className="flex items-center gap-2 text-pink-400">
-                <Volume2 className="w-5 h-5 animate-bounce" />
-                <h4 className="text-sm font-black font-sans">🔊 جودة التجربة تكمن في الصوت!</h4>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed font-sans text-right" dir="rtl">
-                يحتوي هذا المختبر على مولّد أصوات ريترو حية (أثير تماثلي). يرجى التكتكة على زر التشغيل لتفعيل الألحان في الأعلى والتمتع بالفوضى!
-              </p>
-            </div>
-            
+        {/* Compact, Ultra-Sleek Icon Guide & Sounds Row */}
+        <div className="bg-slate-900/60 border border-white/5 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-4">
+          {/* Sounds quick trigger */}
+          <div className="flex items-center gap-2">
             <button
               onClick={toggleSound}
-              className={`mt-3 w-full py-2 rounded-xl text-xs font-black font-sans transition-all cursor-pointer flex items-center justify-center gap-2 border ${
+              className={`py-1.5 px-3 rounded-xl text-xs font-bold font-sans transition-all cursor-pointer flex items-center gap-2 border ${
                 soundEnabled
-                  ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
-                  : "bg-pink-600 hover:bg-pink-500 text-white border-transparent shadow-lg shadow-pink-600/20"
+                  ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
+                  : "bg-pink-600 hover:bg-pink-500 text-white border-transparent"
               }`}
             >
-              {soundEnabled ? "✅ الصوت مفعّل الآن! (اضغط لكتمه)" : "🔊 اضغط هنا لتفعيل الصوت الفوري!"}
+              {soundEnabled ? (
+                <>
+                  <Volume2 className="w-4 h-4 text-emerald-300 animate-pulse" />
+                  <span>🔊 أصوات مفعّلة</span>
+                </>
+              ) : (
+                <>
+                  <VolumeX className="w-4 h-4" />
+                  <span>🔇 كتم الصوت</span>
+                </>
+              )}
             </button>
           </div>
 
-          {/* Quick Step-by-Step interactive guide row */}
-          <div className="md:col-span-8 bg-slate-900/40 border border-white/5 rounded-2xl p-4 flex flex-col justify-between">
-            <div className="border-b border-white/5 pb-2 mb-2 flex items-center justify-between">
-              <h4 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 font-mono">🚀 كيف يعمل هذا المختبر المجنون؟ (طريقك للفوضى السهلة)</h4>
-              <span className="text-[10px] text-pink-400 bg-pink-400/10 px-1.5 py-0.5 rounded font-bold font-sans">بسيط بلمحة واحدة</span>
+          {/* Icon list representing everything */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4 font-sans text-slate-300" dir="rtl">
+            <span className="text-[10px] uppercase font-black tracking-wider text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded hidden sm:inline-block">
+              🚀 لمحة سريعة بالأيقونات:
+            </span>
+
+            {/* Bubble companion info icon */}
+            <div className="group relative flex items-center gap-1.5 bg-white/5 border border-white/5 hover:border-pink-500/25 px-2.5 py-1 rounded-xl transition-all cursor-help">
+              <span className="text-xs">👾</span>
+              <span className="font-bold text-[11px] text-pink-400">كعبول الهلامي</span>
+              {/* Tooltip */}
+              <div className="absolute bottom-full mb-2 hidden group-hover:block w-44 bg-slate-950 border border-pink-500/40 text-[10px] text-slate-300 p-2 rounded-lg shadow-xl z-50 text-right leading-relaxed">
+                دغدغه وغذِّه بالكعك الكوني لتغيير مزاجه!
+              </div>
             </div>
-            
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-right" dir="rtl">
-              <div className="bg-white/5 p-2 rounded-xl border border-white/5 space-y-1 hover:border-pink-500/20 transition-all">
-                <p className="text-sm">👾 <span className="font-bold text-pink-400">كعبول الهلامي</span></p>
-                <p className="text-[11px] text-slate-400 leading-normal font-sans">انقر عليه ودغدغه لتغيير حالته المزاجية وإطعامه الكعك السحري.</p>
-              </div>
 
-              <div className="bg-white/5 p-2 rounded-xl border border-white/5 space-y-1 hover:border-cyan-500/20 transition-all">
-                <p className="text-sm">🔮 <span className="font-bold text-cyan-400">العرّاف الحائر</span></p>
-                <p className="text-[11px] text-slate-400 leading-normal font-sans">اكتب أي سؤال مع تحريك مقياس الجنون لطلب طقس مرح من Gemini!</p>
+            {/* Oracle info icon */}
+            <div className="group relative flex items-center gap-1.5 bg-white/5 border border-white/5 hover:border-cyan-500/25 px-2.5 py-1 rounded-xl transition-all cursor-help">
+              <span className="text-xs">🔮</span>
+              <span className="font-bold text-[11px] text-cyan-400">العرّاف الحائر</span>
+              {/* Tooltip */}
+              <div className="absolute bottom-full mb-2 hidden group-hover:block w-44 bg-slate-950 border border-cyan-500/40 text-[10px] text-slate-300 p-2 rounded-lg shadow-xl z-50 text-right leading-relaxed">
+                اسأله ما تشاء واضبط مستوى جنونه بـ Gemini!
               </div>
+            </div>
 
-              <div className="bg-white/5 p-2 rounded-xl border border-white/5 space-y-1 hover:border-emerald-500/20 transition-all">
-                <p className="text-sm">🪐 <span className="font-bold text-emerald-400">قوانين الجاذبية</span></p>
-                <p className="text-[11px] text-slate-400 leading-normal font-sans">انقر داخل مربع الجاذبية لتوليد العناصر وتحفيز الثقب الأسود!</p>
+            {/* Gravity info icon */}
+            <div className="group relative flex items-center gap-1.5 bg-white/5 border border-white/5 hover:border-emerald-500/25 px-2.5 py-1 rounded-xl transition-all cursor-help">
+              <span className="text-xs">🪐</span>
+              <span className="font-bold text-[11px] text-emerald-400">الجاذبية العكسية</span>
+              {/* Tooltip */}
+              <div className="absolute bottom-full mb-2 hidden group-hover:block w-44 bg-slate-950 border border-emerald-500/40 text-[10px] text-slate-300 p-2 rounded-lg shadow-xl z-50 text-right leading-relaxed">
+                انقر بالمربع لتوليد الرموز أو شغّل الثقب الأسود!
               </div>
+            </div>
 
-              <div className="bg-white/5 p-2 rounded-xl border border-white/5 space-y-1 hover:border-red-500/20 transition-all">
-                <p className="text-sm">🚨 <span className="font-bold text-red-400">زر الانفجار</span></p>
-                <p className="text-[11px] text-slate-400 leading-normal font-sans">اضغط الزر الأحمر الكبير في الأسفل لخلخلة توازن الصفحة بهلع طريف.</p>
+            {/* Panic info icon */}
+            <div className="group relative flex items-center gap-1.5 bg-white/5 border border-white/5 hover:border-red-500/25 px-2.5 py-1 rounded-xl transition-all cursor-help">
+              <span className="text-xs">🚨</span>
+              <span className="font-bold text-[11px] text-red-400">زر الانفجار</span>
+              {/* Tooltip */}
+              <div className="absolute bottom-full mb-2 hidden group-hover:block w-44 bg-slate-950 border border-red-500/40 text-[10px] text-slate-300 p-2 rounded-lg shadow-xl z-50 text-right leading-relaxed">
+                فجِّر الصفحة بهلع كوميدي لطيف!
               </div>
             </div>
           </div>
@@ -266,8 +278,15 @@ export default function App() {
 
         </div>
 
+        {/* Cosmic mailer service */}
+        <CosmicMailer madnessLevel={madnessLevel} />
+
         {/* Bizarre Panic Button Block (Stretched full absolute width centered footer banner) */}
-        <footer className="bg-slate-900/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 text-center relative overflow-hidden">
+        <footer className={`bg-slate-900/40 backdrop-blur-md border rounded-2xl p-6 text-center relative overflow-hidden transition-all duration-300 ${
+          panicActive 
+            ? "border-red-500 bg-red-950/20 shadow-2xl shadow-red-500/40 saturate-250 invert hue-rotate-90 scale-[1.02]" 
+            : "border-white/10"
+        }`}>
           {/* Flashing Neon Backlight */}
           <div className={`absolute inset-0 bg-red-600/10 blur-xl opacity-0 transition-opacity duration-500 ${panicActive ? "opacity-100" : ""}`} />
 
@@ -286,16 +305,32 @@ export default function App() {
               onClick={triggerPanic}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className={`px-8 py-4 rounded-2xl font-sans font-black tracking-widest text-sm text-white shadow-xl flex items-center justify-center gap-3 mx-auto cursor-pointer transition-all ${
+              className={`px-8 py-4 rounded-2xl font-sans font-black tracking-widest text-sm shadow-xl flex items-center justify-center gap-3 mx-auto cursor-pointer transition-all ${
                 panicActive
-                  ? "bg-gradient-to-r from-red-700 via-rose-600 to-amber-605 shadow-xl shadow-red-900/50 border-t-2 border-red-400 animate-pulse"
-                  : "bg-gradient-to-r from-red-600 via-orange-600 to-red-500 shadow-red-600/45 hover:brightness-110 border-t-2 border-red-500"
+                  ? "bg-gradient-to-r from-yellow-400 via-red-500 to-pink-500 text-yellow-300 shadow-xl shadow-red-900/50 border-t-2 border-yellow-300 scale-103"
+                  : "bg-gradient-to-r from-red-600 via-orange-600 to-red-500 text-white shadow-red-600/45 hover:brightness-110 border-t-2 border-red-500"
               }`}
               id="grand-panic-trigger"
             >
-              <span>🚨 </span>
-              {panicActive ? "💥 MORE NOISE! / اضغط لمزيد من الجنون" : "اضغط بقوة للتدمير البصري / PRESS TO INITIATE CHAOS"}
-              <span> 🚨</span>
+              <motion.span
+                animate={panicActive ? { rotate: [0, 20, -20, 20, 0], scale: [1, 1.4, 1] } : {}}
+                transition={{ repeat: Infinity, duration: 0.4 }}
+                className="flex items-center justify-center"
+              >
+                {panicActive ? <Skull className="w-5 h-5 text-yellow-300" /> : <span>🚨</span>}
+              </motion.span>
+              
+              <span>
+                {panicActive ? "💀 SHOCK OVERLOAD / اضغط كالمجنون" : "اضغط بقوة للتدمير البصري / PRESS TO INITIATE CHAOS"}
+              </span>
+
+              <motion.span
+                animate={panicActive ? { scale: [1, 1.3, 1], rotate: [0, -15, 15, -15, 0] } : {}}
+                transition={{ repeat: Infinity, duration: 0.4 }}
+                className="flex items-center justify-center"
+              >
+                {panicActive ? <Flame className="w-5 h-5 text-amber-300 animate-pulse" /> : <span>🚨</span>}
+              </motion.span>
             </motion.button>
           </div>
         </footer>

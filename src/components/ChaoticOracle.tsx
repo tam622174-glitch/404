@@ -96,55 +96,52 @@ export default function ChaoticOracle({ petMood, setPetMood, madnessLevel, setMa
   };
 
   return (
-    <div id="chaotic-oracle-panel" className="bg-slate-900/65 border border-white/10 rounded-2xl p-5 md:p-6 shadow-2xl relative flex flex-col h-full justify-between">
+    <div id="chaotic-oracle-panel" className="bg-slate-900/65 border border-white/10 rounded-2xl p-4 md:p-5 shadow-2xl relative flex flex-col h-full justify-between">
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2 font-sans">
-            🧙‍♂️ Chaotic Oracle / العرّاف الفوضوي الذكي
+          <h3 className="text-base font-black text-white flex items-center gap-2 font-sans">
+            🔮 العرّاف الفوضوي الذكي
           </h3>
-          <span className="text-xs bg-pink-500/20 text-pink-400 border border-pink-500/30 px-2 py-0.5 rounded font-mono">
-            Gemini inside 🧠
+          <span className="text-[10px] bg-pink-500/10 text-pink-400 border border-pink-500/20 px-2 py-0.5 rounded font-mono">
+            Gemini AI 🧠
           </span>
         </div>
-        <p className="text-xs text-slate-400 mb-5 font-mono">
-          Ask anything and tune the madness throttle to alter their AI reality parameters.
+        <p className="text-xs text-slate-400 mb-4 font-sans text-right" dir="rtl">
+          اطرح استفسارات طريفة وسيقوم Gemini بمحاكاتها فوضوياً طبقاً لمستوى الجنون.
         </p>
 
         {/* Input Form */}
         <form onSubmit={handleConsultOracle} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-300 font-sans mb-1.5" htmlFor="oracle-quest-input">
-              💭 Write your deep question / اكتب سؤالك العميق:
-            </label>
             <div className="flex gap-2 relative">
               <input
                 id="oracle-quest-input"
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="مثال: لماذا الموز ينزلق بمفرده؟ أو هل الفضائيون يحبون الكنافة؟..."
+                placeholder="اسأل العرّاف.. (مثل: لماذا يطير الخيار؟ 👽🥒)"
                 disabled={loading}
-                className="flex-grow bg-slate-950 text-white placeholder-slate-500 text-sm rounded-xl px-4 py-3 border border-slate-800 focus:outline-none focus:border-pink-500 font-sans transition-all disabled:opacity-50"
+                className="flex-grow bg-slate-950 text-white placeholder-slate-500 text-xs rounded-xl px-3 py-2.5 border border-slate-800 focus:outline-none focus:border-pink-500 font-sans transition-all disabled:opacity-50"
               />
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 type="submit"
                 disabled={loading || !question.trim()}
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 font-sans font-bold text-xs text-white shadow-lg shadow-pink-500/20 cursor-pointer hover:brightness-110 disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 font-sans font-bold text-xs text-white shadow-lg cursor-pointer hover:brightness-110 disabled:opacity-50"
               >
-                {loading ? "🔮 Consulting..." : "وحي / Consult"}
+                {loading ? "إرسال..." : "اسأل 🔮"}
               </motion.button>
             </div>
           </div>
 
           {/* Madness Level Slider */}
-          <div className="bg-slate-950/40 p-4 rounded-xl border border-white/5">
-            <div className="flex items-center justify-between mb-1.5">
+          <div className="bg-slate-950/40 p-3 rounded-xl border border-white/5">
+            <div className="flex items-center justify-between mb-1.5" dir="rtl">
               <label className="text-xs font-bold text-slate-300 font-sans" htmlFor="madness-scale-slider">
-                🌀 Madness Level Slider (مقياس هرمون الجنون):
+                🌀 عيار هرمون الجنون المختار:
               </label>
-              <div className="text-xs font-black font-sans text-pink-400">
+              <div className="text-[11px] font-black font-sans text-pink-400">
                 {getSliderLabel(madnessLevel)}
               </div>
             </div>
@@ -159,13 +156,8 @@ export default function ChaoticOracle({ petMood, setPetMood, madnessLevel, setMa
                 setMadnessLevel(val);
                 audioSynth.playBloop(150 + val * 45, 0.08);
               }}
-              className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-500"
+              className="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-pink-500"
             />
-            <div className="flex justify-between font-mono text-[10px] text-slate-500 mt-1">
-              <span>1 (Normal-ish)</span>
-              <span>5 (Quirky)</span>
-              <span>10 (ULTRA CHAOS)</span>
-            </div>
           </div>
         </form>
       </div>
